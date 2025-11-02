@@ -1,0 +1,86 @@
+import React, { useState } from "react";
+
+// Vegan Menu - single-file React component // Usage: paste into a Create-React-App / Vite project as App.jsx and ensure Tailwind is enabled.
+
+const RECIPES = [ { id: 1, title: "Burguer de Grão-de-Bico", img: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900&q=80&auto=format&fit=crop", time: "30 min", servings: "4", ingredients: [ "2 xícaras de grão-de-bico cozido", "1/2 cebola picada", "2 dentes de alho", "1/2 xícara de aveia em flocos", "1 colher (chá) de cominho", "Sal e pimenta a gosto", "Azeite para grelhar" ], steps: [ "No processador, pulse o grão-de-bico, cebola, alho e aveia até formar uma massa grossa.", "Tempere com cominho, sal e pimenta. Modele os hambúrgueres.", "Aqueça uma frigideira com um fio de azeite e grelhe 3-4 minutos de cada lado até dourar.", "Sirva no pão com alface, tomate e molho vegano de sua preferência." ] }, { id: 2, title: "Tacos de Jaca", img: "https://images.unsplash.com/photo-1604908177522-7a0c7b4d2f4f?w=900&q=80&auto=format&fit=crop", time: "45 min", servings: "6 tacos", ingredients: [ "2 xícaras de jaca verde desfiada (ou jaca enlatada escorrida)", "1 cebola média fatiada", "2 dentes de alho picados", "1 colher (chá) páprica defumada", "1 colher (chá) cominho", "Suco de 1 limão", "Tortillas de milho" ], steps: [ "Refogue a cebola e o alho até ficarem translúcidos.", "Adicione a jaca, páprica, cominho e um pouco de água; cozinhe por 15-20 minutos até ficar macia.", "Finalize com suco de limão e ajuste o sal.", "Monte nos tacos com repolho fatiado e molho de coentro." ] }, { id: 3, title: "Moqueca de Banana-da-Terra", img: "https://images.unsplash.com/photo-1512058564366-c9e3f8b1f8c8?w=900&q=80&auto=format&fit=crop", time: "35 min", servings: "3-4", ingredients: [ "3 bananas-da-terra firmes cortadas em rodelas", "1 cebola fatiada", "1 pimentão vermelho fatiado", "2 tomates picados", "200 ml de leite de coco", "Coentro a gosto", "Azeite de dendê opcional" ], steps: [ "Refogue a cebola e o pimentão até amolecerem.", "Adicione os tomates e cozinhe por alguns minutos.", "Junte as bananas, o leite de coco e deixe cozinhar por 10-12 minutos.", "Finalize com coentro e um fio de azeite de dendê (opcional). Sirva com arroz." ] }, { id: 4, title: "Curry de Lentilhas", img: "https://images.unsplash.com/photo-1543353071-087092ec3933?w=900&q=80&auto=format&fit=crop", time: "40 min", servings: "4", ingredients: [ "1 xícara de lentilhas vermelhas", "1 cebola picada", "2 dentes de alho picados", "1 colher (sopa) de curry em pó", "1 lata de tomate pelado", "200 ml de leite de coco", "Sal e pimenta" ], steps: [ "Refogue cebola e alho até dourar.", "Acrescente o curry e misture para liberar os aromas.", "Junte as lentilhas, tomate pelado e água suficiente para cobrir; cozinhe até as lentilhas amolecerem.", "Finalize com leite de coco e ajuste o tempero. Sirva com arroz ou pão." ] }, { id: 5, title: "Salada de Quinoa com Legumes", img: "https://images.unsplash.com/photo-1543353071-efc2f9b6b1be?w=900&q=80&auto=format&fit=crop", time: "20 min", servings: "3", ingredients: [ "1 xícara de quinoa cozida", "Tomate-cereja cortado ao meio", "Pepino em cubos", "Cenoura ralada", "Salsinha e hortelã", "Suco de 1 limão", "Azeite, sal e pimenta" ], steps: [ "Misture a quinoa cozida com os legumes e ervas.", "Tempere com suco de limão, azeite, sal e pimenta.", "Sirva fria ou em temperatura ambiente como acompanhamento ou prato principal." ] }, { id: 6, title: "Panquecas de Aveia e Banana", img: "https://images.unsplash.com/photo-1551218808-94e220e084d2?w=900&q=80&auto=format&fit=crop", time: "15 min", servings: "8 panquecas pequenas", ingredients: [ "2 bananas maduras amassadas", "1 xícara de aveia em flocos finos", "1/2 xícara de leite vegetal", "1 colher (chá) de fermento em pó", "Canela a gosto" ], steps: [ "Misture todos os ingredientes até formar uma massa homogênea.", "Aqueça uma frigideira antiaderente e coloque porções pequenas de massa.", "Quando bolhinhas aparecerem vire e cozinhe mais 1-2 minutos.", "Sirva com frutas e xarope de bordo (maple syrup)." ] } ];
+
+export default function VeganMenu() { const [open, setOpen] = useState(null);
+
+return ( <div className="min-h-screen bg-cream-50 p-4 sm:p-8 font-sans"> <header className="max-w-4xl mx-auto text-center mb-6"> <h1 className="text-3xl sm:text-4xl font-bold">Cardápio Vegano</h1> <p className="mt-2 text-sm sm:text-base text-gray-600">Toque na imagem para ver a receita completa — layout responsivo para mobile.</p> </header>
+
+<main className="max-w-4xl mx-auto">
+    <section className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+      {RECIPES.map((r) => (
+        <article key={r.id} className="rounded-2xl overflow-hidden shadow-md bg-white">
+          <button
+            onClick={() => setOpen(r)}
+            className="w-full h-full text-left focus:outline-none"
+            aria-label={`Abrir receita ${r.title}`}>
+            <div className="relative">
+              <img src={r.img} alt={r.title} className="w-full h-40 sm:h-36 object-cover" />
+              <div className="absolute bottom-2 left-2 bg-black bg-opacity-50 text-white px-3 py-1 rounded-full text-sm">
+                {r.title}
+              </div>
+            </div>
+            <div className="p-3">
+              <div className="text-xs text-gray-500">{r.time} • {r.servings}</div>
+            </div>
+          </button>
+        </article>
+      ))}
+    </section>
+
+    {/* Modal */}
+    {open && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div className="absolute inset-0 bg-black/50" onClick={() => setOpen(null)} />
+
+        <div className="relative max-w-xl w-full bg-white rounded-2xl shadow-2xl overflow-auto max-h-[90vh]">
+          <div className="flex justify-between items-start p-4 border-b">
+            <h2 className="text-lg font-semibold">{open.title}</h2>
+            <button onClick={() => setOpen(null)} className="text-gray-500 text-xl leading-none">✕</button>
+          </div>
+
+          <div className="p-4">
+            <img src={open.img} alt={open.title} className="w-full h-48 object-cover rounded-md mb-4" />
+
+            <div className="mb-3 text-sm text-gray-600">Tempo: {open.time} • Rende: {open.servings}</div>
+
+            <h3 className="font-semibold">Ingredientes</h3>
+            <ul className="list-disc pl-5 mb-4 text-sm">
+              {open.ingredients.map((ing, i) => (
+                <li key={i}>{ing}</li>
+              ))}
+            </ul>
+
+            <h3 className="font-semibold">Modo de preparo</h3>
+            <ol className="list-decimal pl-5 mb-4 text-sm">
+              {open.steps.map((s, i) => (
+                <li key={i} className="mb-2">{s}</li>
+              ))}
+            </ol>
+
+            <div className="flex gap-2 justify-end">
+              <button
+                onClick={() => window.print()}
+                className="px-3 py-2 rounded-lg border text-sm hover:bg-gray-100">
+                Imprimir
+              </button>
+              <button
+                onClick={() => setOpen(null)}
+                className="px-3 py-2 rounded-lg bg-green-600 text-white text-sm">
+                Fechar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+
+    <footer className="mt-6 text-center text-xs text-gray-500">
+      Feito com ❤️ — todas as receitas são veganas e adaptáveis. Use em mobile normalmente.
+    </footer>
+  </main>
+</div>
+
+); }
